@@ -1,10 +1,24 @@
-import React from "react";
+import React, { useState } from "react";
 
-const Accordion = () => {
+interface AccordionContent {
+    title: string;
+    content: string;
+}
+
+const Accordion = ({ title, content } : AccordionContent) => {
+    const [isActive, setIsActive] = useState<boolean>(true);
+
     return (
-        <>
-            <h1>Accordion Components</h1>
-        </>
+        <section className="accordion-card" key={Math.random()}>
+            <div className="header" onClick={() => setIsActive(!isActive)}>
+                <div>{title}</div>
+                <p className="icon">{isActive ? "-" : "+"}</p>
+            </div>
+
+            <div className="content">
+                {isActive && <p className="card-info">{content}</p>}
+            </div>
+        </section>
     );
 };
 
