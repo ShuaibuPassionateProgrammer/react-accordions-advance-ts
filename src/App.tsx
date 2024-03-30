@@ -4,7 +4,11 @@ import { accordionData } from "./utils/content";
 const App = () => {
   return (
     <div>
-      <h2>React Accordions using TypeScript</h2>
+      <div className="accordion">
+        {accordionData.map(({ title, content }) => (
+          <Accordion title={title} content={content} />
+        ))}
+      </div>
     </div>
   );
 };
